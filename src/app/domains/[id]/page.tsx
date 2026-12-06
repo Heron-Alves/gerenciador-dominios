@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DomainRenewDialog } from '@/components/domains/domain-renew-dialog';
+import { DomainDeleteDialog } from '@/components/domains/domain-delete-dialog';
 
 import {
     ArrowLeft,
@@ -159,6 +160,11 @@ export default async function DomainDetailsPage({
                         domainId={domain.id}
                         domainName={domain.name}
                         expiresAt={domain.expiresAt.toISOString()}
+                    />
+
+                    <DomainDeleteDialog
+                        domainId={domain.id}
+                        domainName={domain.name}
                     />
 
                 </div>
