@@ -1,4 +1,5 @@
-import { Globe } from 'lucide-react';
+import Link from 'next/link';
+import { Globe, Pencil, Eye } from 'lucide-react';
 import type { domainService } from '@/services/domain.service';
 
 // Utiliza o tipo de retorno do serviço de domínios.
@@ -89,6 +90,10 @@ export function DomainTable({ domains }: DomainTableProps) {
                             <th className="px-5 py-4 font-medium">
                                 Situação
                             </th>
+
+                            <th className="px-5 py-4 text-center font-medium">
+                                Ações
+                            </th>
                         </tr>
 
                     </thead>
@@ -151,6 +156,35 @@ export function DomainTable({ domains }: DomainTableProps) {
                                         <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${status.className}`}>
                                             {status.label}
                                         </span>
+
+                                    </td>
+
+                                    {/* Ações de gerenciamento do domínio */}
+                                    <td className="px-5 py-4">
+
+                                        <div className="flex items-center justify-center gap-2">
+
+                                            <Link
+                                                href={`/domains/${domain.id}`}
+                                                title="Visualizar detalhes e histórico"
+                                                aria-label={`Visualizar domínio ${domain.name}`}
+                                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200"
+                                            >
+                                                <Eye className="h-4 w-4" aria-hidden="true" />
+                                            </Link>
+                                            <Link
+                                                href={`/domains/${domain.id}/edit`}
+                                                title="Editar domínio"
+                                                aria-label={`Editar domínio ${domain.name}`}
+                                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                                            >
+                                                <Pencil
+                                                    className="h-4 w-4"
+                                                    aria-hidden="true"
+                                                />
+                                            </Link>
+
+                                        </div>
 
                                     </td>
 
