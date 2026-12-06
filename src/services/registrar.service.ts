@@ -2,10 +2,18 @@ import { prisma } from '@/lib/prisma';
 import type { RegistrarInput } from '@/schemas/registrar.schema';
 
 export const registrarService = {
+    // Lista as registradoras e a quantidade de domínios vinculados.
     async findAll() {
         return prisma.registrar.findMany({
             orderBy: {
                 name: 'asc',
+            },
+            include: {
+                _count: {
+                    select: {
+                        domains: true,
+                    },
+                },
             },
         });
     },

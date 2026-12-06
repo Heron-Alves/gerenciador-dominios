@@ -11,7 +11,13 @@ export const registrarSchema = z.object({
         .string()
         .trim()
         .max(255, 'O site deve possuir no máximo 255 caracteres.')
-        .pipe(z.url('Informe uma URL válida.'))
+        .transform((value) => value || undefined)
+        .pipe(
+            z.url({
+                protocol: /^https?$/,
+                error: 'Informe uma URL válida com HTTP ou HTTPS.',
+            }).optional()
+        )
         .optional(),
 });
 

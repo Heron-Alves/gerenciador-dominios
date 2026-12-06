@@ -7,8 +7,14 @@ type RouteContext = {
     params: Promise<{ id: string }>;
 };
 
-function isValidId(id: number) {
-    return Number.isSafeInteger(id) && id > 0 && id <= 2147483647;
+// Valida o formato e o intervalo permitido para o ID.
+function isValidId(id: number, rawId: string) {
+    return (
+        /^\d+$/.test(rawId) &&
+        Number.isSafeInteger(id) &&
+        id > 0 &&
+        id <= 2147483647
+    );
 }
 
 function handleError(error: unknown) {
@@ -59,7 +65,7 @@ export async function GET(
         const { id } = await params;
         const registrarId = Number(id);
 
-        if (!isValidId(registrarId)) {
+        if (!isValidId(registrarId, id)) {
             return NextResponse.json(
                 { message: 'ID inválido.' },
                 { status: 400 }
@@ -89,7 +95,7 @@ export async function PUT(
         const { id } = await params;
         const registrarId = Number(id);
 
-        if (!isValidId(registrarId)) {
+        if (!isValidId(registrarId, id)) {
             return NextResponse.json(
                 { message: 'ID inválido.' },
                 { status: 400 }
@@ -128,7 +134,7 @@ export async function DELETE(
         const { id } = await params;
         const registrarId = Number(id);
 
-        if (!isValidId(registrarId)) {
+        if (!isValidId(registrarId, id)) {
             return NextResponse.json(
                 { message: 'ID inválido.' },
                 { status: 400 }
