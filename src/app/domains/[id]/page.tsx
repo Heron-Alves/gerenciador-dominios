@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { DomainRenewDialog } from '@/components/domains/domain-renew-dialog';
 import { DomainDeleteDialog } from '@/components/domains/domain-delete-dialog';
 import { DomainDns } from '@/components/domains/domain-dns';
+import { DomainSsl } from '@/components/domains/domain-ssl';
 
 import {
     ArrowLeft,
@@ -231,7 +232,7 @@ export default async function DomainDetailsPage({
 
                     <div>
                         <dt className="text-sm text-slate-500">
-                            Data de vencimento
+                            Vencimento do domínio
                         </dt>
 
                         <dd className="mt-1 font-medium text-slate-900">
@@ -241,7 +242,7 @@ export default async function DomainDetailsPage({
 
                     <div>
                         <dt className="text-sm text-slate-500">
-                            Dias restantes
+                            Dias restantes do domínio
                         </dt>
 
                         <dd className="mt-1 font-medium text-slate-900">
@@ -288,7 +289,11 @@ export default async function DomainDetailsPage({
                 </dl>
 
             </section>
+
             <DomainDns domainId={domain.id} />
+
+            <DomainSsl domainId={domain.id} />
+
             {/* Histórico de atividades */}
             <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
 

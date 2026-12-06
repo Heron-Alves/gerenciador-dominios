@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Globe, Plus } from 'lucide-react';
 import { domainService } from '@/services/domain.service';
 import { registrarService } from '@/services/registrar.service';
@@ -64,15 +65,14 @@ export default async function DomainsPage({
                 </div>
 
                 {/* Botão de cadastro de domínio */}
-                <button
-                    type="button"
-                    disabled
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                <Link
+                    href="/domains/new"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
-                    <Plus className="h-5 w-5" />
+                    <Plus className="h-5 w-5" aria-hidden="true" />
 
                     Novo domínio
-                </button>
+                </Link>
 
             </div>
 
