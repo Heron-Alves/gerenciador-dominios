@@ -2,17 +2,42 @@ import { NextResponse } from 'next/server';
 import { Prisma } from '@/generated/prisma/client';
 import { domainSchema } from '@/schemas/domain.schema';
 import { domainService } from '@/services/domain.service';
+import { domainFilterSchema } from '@/schemas/domain-filter.schema';
 
-export async function GET() {
+export async function GET(request: Request) {
     try {
-        const domains = await domainService.findAll();
+        // Extrai os parâmetros de busca e filtros da URL.
+        const { searchParams } = new URL(request.url);
+
+        const query = Object.fromEntries(
+            searchParams.entries()
+        );
+
+        // Valida os parâmetros recebidos.
+        const result = domainFilterSchema.safeParse(query);
+
+        if (!result.success) {
+            return NextResponse.json(
+                {
+                    message: 'Parâmetros de filtro inválidos.',
+                    errors: result.error.flatten(),
+                },
+                { status: 400 }
+            );
+        }
+
+        // Busca os domínios utilizando os filtros validados.
+        const domains = await domainService.findAll(
+            result.data
+        );
 
         return NextResponse.json(domains);
+
     } catch (error) {
         console.error('Erro ao listar domínios:', error);
 
         return NextResponse.json(
-            { message: 'Erro ao listar domínios.' },
+            { message: 'Erro interno do servidor.' },
             { status: 500 }
         );
     }

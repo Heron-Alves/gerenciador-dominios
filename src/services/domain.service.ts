@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import type { DomainInput } from '@/schemas/domain.schema';
 import type { DomainRenewInput } from '@/schemas/domain-renew.schema';
 import { getDomainStatus, getDaysUntilExpiration } from '@/utils/domain-status';
+import type { DomainFilterInput } from '@/schemas/domain-filter.schema';
+import type { Prisma } from '@/generated/prisma/client';
 
 // Adiciona as informações calculadas de vencimento ao domínio.
 function enrichDomain<T extends { expiresAt: Date }>(
@@ -36,17 +38,54 @@ function prepareDomainData(data: DomainInput) {
 
 export const domainService = {
 
-    async findAll() {
+    async findAll(filters?: DomainFilterInput) {
+
+        // Define as condições de busca no banco de dados.
+        const where: Prisma.DomainWhereInput = {};
+
+        // Filtra pelo nome do domínio.
+        if (filters?.search) {
+            where.name = {
+                contains: filters.search,
+            };
+        }
+
+        // Filtra pela registradora.
+        if (filters?.registrarId !== undefined) {
+            where.registrarId = filters.registrarId;
+        }
+
+        // Filtra pela renovação automática.
+        if (filters?.autoRenew !== undefined) {
+            where.autoRenew = filters.autoRenew;
+        }
+
+        // Define o campo e a direção da ordenação.
+        const orderBy: Prisma.DomainOrderByWithRelationInput = {
+            [filters?.sortBy ?? 'expiresAt']:
+                filters?.order ?? 'asc',
+        };
+
+        // Busca os domínios com os filtros aplicados.
         const domains = await prisma.domain.findMany({
+            where,
+            orderBy,
             include: {
                 registrar: true,
             },
-            orderBy: {
-                expiresAt: 'asc',
-            },
         });
 
-        return domains.map(enrichDomain);
+        // Adiciona as informações calculadas de vencimento.
+        const enrichedDomains = domains.map(enrichDomain);
+
+        // Filtra pelo status calculado do domínio.
+        if (filters?.status) {
+            return enrichedDomains.filter(
+                (domain) => domain.status === filters.status
+            );
+        }
+
+        return enrichedDomains;
     },
 
     async findById(id: number) {
