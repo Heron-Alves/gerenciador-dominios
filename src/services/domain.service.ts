@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import type { DomainInput } from '@/schemas/domain.schema';
+import type { DomainRenewInput } from '@/schemas/domain-renew.schema';
 
 function prepareDomainData(data: DomainInput) {
     return {
@@ -48,7 +49,16 @@ export const domainService = {
 
     async create(data: DomainInput) {
         return prisma.domain.create({
-            data: prepareDomainData(data),
+            data: {
+                ...prepareDomainData(data),
+
+                histories: {
+                    create: {
+                        action: 'CREATED',
+                        description: 'Domínio cadastrado no sistema.',
+                    },
+                },
+            },
             include: {
                 registrar: true,
             },
@@ -58,9 +68,67 @@ export const domainService = {
     async update(id: number, data: DomainInput) {
         return prisma.domain.update({
             where: { id },
-            data: prepareDomainData(data),
+
+            data: {
+                ...prepareDomainData(data),
+
+                histories: {
+                    create: {
+                        action: 'UPDATED',
+                        description: 'Dados do domínio atualizados.',
+                    },
+                },
+            },
+
             include: {
                 registrar: true,
+            },
+        });
+    },
+
+    async renew(id: number, data: DomainRenewInput) {
+        const domain = await prisma.domain.findUnique({
+            where: { id },
+        });
+
+        if (!domain) {
+            throw new Error('DOMAIN_NOT_FOUND');
+        }
+
+        const newExpiresAt = new Date(
+            `${data.expiresAt}T00:00:00.000Z`
+        );
+
+        if (newExpiresAt <= domain.expiresAt) {
+            throw new Error('INVALID_RENEWAL_DATE');
+        }
+
+        return prisma.domain.update({
+            where: {
+                id,
+                expiresAt: domain.expiresAt,
+            },
+
+            data: {
+                expiresAt: newExpiresAt,
+
+                histories: {
+                    create: {
+                        action: 'RENEWED',
+                        description:
+                            `Domínio renovado de ${domain.expiresAt.toISOString().slice(0, 10)
+                            } para ${data.expiresAt}.`,
+                    },
+                },
+            },
+
+            include: {
+                registrar: true,
+                histories: {
+                    orderBy: {
+                        createdAt: 'desc',
+                    },
+                },
             },
         });
     },
