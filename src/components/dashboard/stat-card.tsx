@@ -1,6 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
 
-// Cores disponíveis para os indicadores
 type StatCardVariant =
     | 'blue'
     | 'green'
@@ -9,7 +8,6 @@ type StatCardVariant =
     | 'purple'
     | 'slate';
 
-// Propriedades recebidas pelo componente
 interface StatCardProps {
     title: string;
     value: number;
@@ -18,7 +16,6 @@ interface StatCardProps {
     variant: StatCardVariant;
 }
 
-// Define a identidade visual de cada indicador
 const variants: Record<StatCardVariant, string> = {
     blue: 'bg-blue-100 text-blue-600',
     green: 'bg-green-100 text-green-600',
@@ -36,31 +33,30 @@ export function StatCard({
     variant,
 }: StatCardProps) {
     return (
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+        <article className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-5">
 
-            {/* Título e ícone do indicador */}
-            <div className="flex items-center justify-between gap-3">
-                <h2 className="text-sm font-medium text-slate-600">
+            <div className="flex flex-col-reverse items-start justify-between gap-2 sm:flex-row sm:items-center sm:gap-3">
+
+                <h2 className="min-w-0 text-xs font-medium leading-snug text-slate-600 sm:text-sm">
                     {title}
                 </h2>
 
                 <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${variants[variant]}`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-11 sm:w-11 sm:rounded-xl ${variants[variant]}`}
                 >
                     <Icon
-                        className="h-5 w-5"
+                        className="h-4 w-4 sm:h-5 sm:w-5"
                         aria-hidden="true"
                     />
                 </div>
+
             </div>
 
-            {/* Valor do indicador */}
-            <p className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
+            <p className="mt-3 break-all text-2xl font-bold tracking-tight text-slate-900 sm:mt-4 sm:text-3xl">
                 {value}
             </p>
 
-            {/* Descrição complementar */}
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
                 {description}
             </p>
 

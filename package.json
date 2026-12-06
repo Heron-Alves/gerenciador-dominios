@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "tsc --noEmit && eslint src"
+    "check": "tsc --noEmit && eslint src",
+    "dev:local": "docker compose up -d --wait && next dev",
+    "docker:stop": "docker compose stop"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

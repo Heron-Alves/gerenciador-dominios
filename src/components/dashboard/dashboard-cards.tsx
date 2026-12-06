@@ -9,7 +9,6 @@ import {
 
 import { StatCard } from './stat-card';
 
-// Indicadores recebidos do dashboard
 interface DashboardCardsProps {
     totalDomains: number;
     activeDomains: number;
@@ -30,10 +29,8 @@ export function DashboardCards({
     return (
         <section
             aria-label="Indicadores do dashboard"
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+            className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3"
         >
-
-            {/* Total de domínios cadastrados */}
             <StatCard
                 title="Total de domínios"
                 value={totalDomains}
@@ -42,7 +39,6 @@ export function DashboardCards({
                 variant="blue"
             />
 
-            {/* Domínios dentro do prazo de validade */}
             <StatCard
                 title="Domínios ativos"
                 value={activeDomains}
@@ -51,7 +47,6 @@ export function DashboardCards({
                 variant="green"
             />
 
-            {/* Domínios próximos do vencimento */}
             <StatCard
                 title="Próximos do vencimento"
                 value={expiringSoonDomains}
@@ -60,7 +55,6 @@ export function DashboardCards({
                 variant="amber"
             />
 
-            {/* Domínios com prazo de validade expirado */}
             <StatCard
                 title="Domínios vencidos"
                 value={expiredDomains}
@@ -69,7 +63,6 @@ export function DashboardCards({
                 variant="red"
             />
 
-            {/* Domínios com renovação automática habilitada */}
             <StatCard
                 title="Renovação automática"
                 value={autoRenewDomains}
@@ -78,7 +71,6 @@ export function DashboardCards({
                 variant="purple"
             />
 
-            {/* Total de registradoras cadastradas */}
             <StatCard
                 title="Registradoras"
                 value={totalRegistrars}
@@ -86,7 +78,6 @@ export function DashboardCards({
                 icon={Building2}
                 variant="slate"
             />
-
         </section>
     );
 }
