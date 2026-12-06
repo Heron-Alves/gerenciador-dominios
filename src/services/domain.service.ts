@@ -1,6 +1,20 @@
 import { prisma } from '@/lib/prisma';
 import type { DomainInput } from '@/schemas/domain.schema';
 import type { DomainRenewInput } from '@/schemas/domain-renew.schema';
+import { getDomainStatus, getDaysUntilExpiration } from '@/utils/domain-status';
+
+// Adiciona as informações calculadas de vencimento ao domínio.
+function enrichDomain<T extends { expiresAt: Date }>(
+    domain: T
+) {
+    return {
+        ...domain,
+        status: getDomainStatus(domain.expiresAt),
+        daysUntilExpiration: getDaysUntilExpiration(
+            domain.expiresAt
+        ),
+    };
+}
 
 function prepareDomainData(data: DomainInput) {
     return {
@@ -23,7 +37,7 @@ function prepareDomainData(data: DomainInput) {
 export const domainService = {
 
     async findAll() {
-        return prisma.domain.findMany({
+        const domains = await prisma.domain.findMany({
             include: {
                 registrar: true,
             },
@@ -31,10 +45,12 @@ export const domainService = {
                 expiresAt: 'asc',
             },
         });
+
+        return domains.map(enrichDomain);
     },
 
     async findById(id: number) {
-        return prisma.domain.findUnique({
+        const domain = await prisma.domain.findUnique({
             where: { id },
             include: {
                 registrar: true,
@@ -45,6 +61,8 @@ export const domainService = {
                 },
             },
         });
+
+        return domain ? enrichDomain(domain) : null;
     },
 
     async create(data: DomainInput) {
