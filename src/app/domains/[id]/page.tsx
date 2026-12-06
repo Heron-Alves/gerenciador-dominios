@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DomainRenewDialog } from '@/components/domains/domain-renew-dialog';
 import { DomainDeleteDialog } from '@/components/domains/domain-delete-dialog';
+import { DomainDns } from '@/components/domains/domain-dns';
 
 import {
     ArrowLeft,
@@ -287,7 +288,7 @@ export default async function DomainDetailsPage({
                 </dl>
 
             </section>
-
+            <DomainDns domainId={domain.id} />
             {/* Histórico de atividades */}
             <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
 
