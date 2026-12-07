@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 
 import { Sidebar } from './sidebar';
 import { Header } from './header';
@@ -10,8 +11,15 @@ interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
+    const pathname = usePathname();
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
+    // Renderiza a tela de login sem o layout administrativo.
+    if (pathname === '/login') {
+        return <>{children}</>;
+    }
+
+    // Layout padrão do ambiente administrativo.
     return (
         <div className="min-h-screen bg-background">
 

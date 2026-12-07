@@ -4,6 +4,7 @@ import { DomainRenewDialog } from '@/components/domains/domain-renew-dialog';
 import { DomainDeleteDialog } from '@/components/domains/domain-delete-dialog';
 import { DomainDns } from '@/components/domains/domain-dns';
 import { DomainSsl } from '@/components/domains/domain-ssl';
+import { requirePageSession } from '@/lib/session';
 
 import {
     ArrowLeft,
@@ -84,6 +85,9 @@ function formatDateTime(date: Date) {
 export default async function DomainDetailsPage({
     params,
 }: DomainDetailsPageProps) {
+
+    // Exige uma sessão válida.
+    await requirePageSession();
 
     const { id } = await params;
 

@@ -2,10 +2,15 @@ import Link from 'next/link';
 import { Building2, Plus } from 'lucide-react';
 import { registrarService } from '@/services/registrar.service';
 import { RegistrarTable } from '@/components/registrars/registrar-table';
+import { requirePageSession } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
 
 export default async function RegistrarsPage() {
+
+    // Exige uma sessão válida.
+    await requirePageSession();
+
     const registrars = await registrarService.findAll();
 
     return (

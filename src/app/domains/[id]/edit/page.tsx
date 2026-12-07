@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { domainService } from '@/services/domain.service';
 import { registrarService } from '@/services/registrar.service';
 import { DomainForm } from '@/components/domains/domain-form';
+import { requirePageSession } from '@/lib/session';
 
 // Garante que os dados sejam consultados a cada requisição.
 export const dynamic = 'force-dynamic';
@@ -18,6 +19,9 @@ interface EditDomainPageProps {
 export default async function EditDomainPage({
     params,
 }: EditDomainPageProps) {
+
+    // Exige uma sessão válida.
+    await requirePageSession();
 
     // Obtém e valida o identificador do domínio.
     const { id } = await params;

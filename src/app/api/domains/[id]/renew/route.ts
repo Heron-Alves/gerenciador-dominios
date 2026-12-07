@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Prisma } from '@/generated/prisma/client';
 import { domainService } from '@/services/domain.service';
 import { domainRenewSchema } from '@/schemas/domain-renew.schema';
+import { getSession } from '@/lib/session';
 
 type RouteContext = {
     params: Promise<{
@@ -14,6 +15,16 @@ export async function PATCH(
     context: RouteContext
 ) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return NextResponse.json(
+                { message: 'Acesso não autorizado.' },
+                { status: 401 }
+            );
+        }
+
         const { id } = await context.params;
         const domainId = Number(id);
 

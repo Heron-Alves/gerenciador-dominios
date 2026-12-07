@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 
 import { registrarService } from '@/services/registrar.service';
 import { RegistrarForm } from '@/components/registrars/registrar-form';
-
+import { requirePageSession } from '@/lib/session';
 export const dynamic = 'force-dynamic';
 
 interface EditRegistrarPageProps {
@@ -16,6 +16,10 @@ interface EditRegistrarPageProps {
 export default async function EditRegistrarPage({
     params,
 }: EditRegistrarPageProps) {
+
+    // Exige uma sessão válida.
+    await requirePageSession();
+
     const { id } = await params;
     const registrarId = Number(id);
 

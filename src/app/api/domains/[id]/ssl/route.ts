@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { domainService } from '@/services/domain.service';
 import { sslService } from '@/services/ssl.service';
+import { getSession } from '@/lib/session';
 
 export const runtime = 'nodejs';
 
@@ -66,6 +67,16 @@ export async function GET(
     { params }: RouteContext
 ) {
     try {
+        // Valida a sessão antes de executar consultas SSL.
+        const session = await getSession();
+
+        if (!session) {
+            return NextResponse.json(
+                { message: 'Acesso não autorizado.' },
+                { status: 401 }
+            );
+        }
+
         const { id } = await params;
         const domainId = Number(id);
 
@@ -98,6 +109,7 @@ export async function GET(
                 'Cache-Control': 'no-store',
             },
         });
+
     } catch (error) {
         if (error instanceof Error) {
             const code =

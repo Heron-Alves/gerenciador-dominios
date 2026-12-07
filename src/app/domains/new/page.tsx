@@ -2,11 +2,15 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { registrarService } from '@/services/registrar.service';
 import { DomainForm } from '@/components/domains/domain-form';
+import { requirePageSession } from '@/lib/session';
 
 // Garante que as registradoras estejam sempre atualizadas.
 export const dynamic = 'force-dynamic';
 
 export default async function NewDomainPage() {
+
+    // Exige uma sessão válida.
+    await requirePageSession();
 
     // Busca as registradoras disponíveis para o cadastro.
     const registrars = await registrarService.findAll();

@@ -2,12 +2,24 @@ import { NextResponse } from 'next/server';
 import { Prisma } from '@/generated/prisma/client';
 import { registrarService } from '@/services/registrar.service';
 import { registrarSchema } from '@/schemas/registrar.schema';
+import { getSession } from '@/lib/session';
 
 export async function GET() {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return NextResponse.json(
+                { message: 'Acesso não autorizado.' },
+                { status: 401 }
+            );
+        }
+
         const registrars = await registrarService.findAll();
 
         return NextResponse.json(registrars);
+
     } catch (error) {
         console.error('Erro ao listar registradoras:', error);
 
@@ -20,6 +32,16 @@ export async function GET() {
 
 export async function POST(request: Request) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return NextResponse.json(
+                { message: 'Acesso não autorizado.' },
+                { status: 401 }
+            );
+        }
+
         const body = await request.json();
 
         const validation = registrarSchema.safeParse(body);
@@ -38,7 +60,10 @@ export async function POST(request: Request) {
             validation.data
         );
 
-        return NextResponse.json(registrar, { status: 201 });
+        return NextResponse.json(registrar, {
+            status: 201,
+        });
+
     } catch (error) {
         if (error instanceof SyntaxError) {
             return NextResponse.json(

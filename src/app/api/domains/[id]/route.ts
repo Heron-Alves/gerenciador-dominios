@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Prisma } from '@/generated/prisma/client';
 import { domainSchema } from '@/schemas/domain.schema';
 import { domainService } from '@/services/domain.service';
+import { getSession } from '@/lib/session';
 
 type RouteContext = {
     params: Promise<{ id: string }>;
@@ -26,6 +27,14 @@ function invalidId() {
     return NextResponse.json(
         { message: 'ID inválido.' },
         { status: 400 }
+    );
+}
+
+// Resposta padronizada para acessos não autorizados.
+function unauthorized() {
+    return NextResponse.json(
+        { message: 'Acesso não autorizado.' },
+        { status: 401 }
     );
 }
 
@@ -70,11 +79,19 @@ function handleError(error: unknown) {
     );
 }
 
+// Consulta os detalhes de um domínio.
 export async function GET(
     request: Request,
     context: RouteContext
 ) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return unauthorized();
+        }
+
         const { id } = await context.params;
         const domainId = parseId(id);
 
@@ -92,16 +109,25 @@ export async function GET(
         }
 
         return NextResponse.json(domain);
+
     } catch (error) {
         return handleError(error);
     }
 }
 
+// Atualiza os dados de um domínio.
 export async function PUT(
     request: Request,
     context: RouteContext
 ) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return unauthorized();
+        }
+
         const { id } = await context.params;
         const domainId = parseId(id);
 
@@ -128,16 +154,25 @@ export async function PUT(
         );
 
         return NextResponse.json(domain);
+
     } catch (error) {
         return handleError(error);
     }
 }
 
+// Exclui um domínio cadastrado.
 export async function DELETE(
     request: Request,
     context: RouteContext
 ) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return unauthorized();
+        }
+
         const { id } = await context.params;
         const domainId = parseId(id);
 
@@ -150,6 +185,7 @@ export async function DELETE(
         return new NextResponse(null, {
             status: 204,
         });
+
     } catch (error) {
         return handleError(error);
     }

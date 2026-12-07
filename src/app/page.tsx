@@ -1,13 +1,17 @@
 import { DashboardCards } from '@/components/dashboard/dashboard-cards';
 import { UpcomingExpirations } from '@/components/dashboard/upcoming-expirations';
 import { dashboardService } from '@/services/dashboard.service';
+import { requirePageSession } from '@/lib/session';
 
-// Garante que os dados sejam consultados a cada requisição
+// Garante que os dados sejam consultados a cada requisição.
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
 
-  // Busca os indicadores e os próximos vencimentos
+  // Exige uma sessão válida antes de consultar o banco.
+  await requirePageSession();
+
+  // Busca os indicadores e os próximos vencimentos.
   const dashboard = await dashboardService.getSummary();
 
   return (

@@ -5,6 +5,7 @@ import { registrarService } from '@/services/registrar.service';
 import { DomainTable } from '@/components/domains/domain-table';
 import { DomainFilters } from '@/components/domains/domain-filters';
 import { domainFilterSchema } from '@/schemas/domain-filter.schema';
+import { requirePageSession } from '@/lib/session';
 
 // Garante que os dados sejam consultados a cada requisição.
 export const dynamic = 'force-dynamic';
@@ -19,6 +20,9 @@ interface DomainsPageProps {
 export default async function DomainsPage({
     searchParams,
 }: DomainsPageProps) {
+
+    // Exige uma sessão válida.
+    await requirePageSession();
 
     // Obtém os parâmetros enviados pelo formulário.
     const params = await searchParams;

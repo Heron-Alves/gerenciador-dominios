@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Prisma } from '@/generated/prisma/client';
 import { registrarService } from '@/services/registrar.service';
 import { registrarSchema } from '@/schemas/registrar.schema';
+import { getSession } from '@/lib/session';
 
 type RouteContext = {
     params: Promise<{ id: string }>;
@@ -14,6 +15,14 @@ function isValidId(id: number, rawId: string) {
         Number.isSafeInteger(id) &&
         id > 0 &&
         id <= 2147483647
+    );
+}
+
+// Padroniza a resposta para acessos não autorizados.
+function unauthorized() {
+    return NextResponse.json(
+        { message: 'Acesso não autorizado.' },
+        { status: 401 }
     );
 }
 
@@ -57,11 +66,19 @@ function handleError(error: unknown) {
     );
 }
 
+// Consulta uma registradora.
 export async function GET(
     request: Request,
     { params }: RouteContext
 ) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return unauthorized();
+        }
+
         const { id } = await params;
         const registrarId = Number(id);
 
@@ -72,7 +89,9 @@ export async function GET(
             );
         }
 
-        const registrar = await registrarService.findById(registrarId);
+        const registrar = await registrarService.findById(
+            registrarId
+        );
 
         if (!registrar) {
             return NextResponse.json(
@@ -82,16 +101,25 @@ export async function GET(
         }
 
         return NextResponse.json(registrar);
+
     } catch (error) {
         return handleError(error);
     }
 }
 
+// Atualiza uma registradora.
 export async function PUT(
     request: Request,
     { params }: RouteContext
 ) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return unauthorized();
+        }
+
         const { id } = await params;
         const registrarId = Number(id);
 
@@ -103,6 +131,7 @@ export async function PUT(
         }
 
         const body = await request.json();
+
         const validation = registrarSchema.safeParse(body);
 
         if (!validation.success) {
@@ -121,16 +150,25 @@ export async function PUT(
         );
 
         return NextResponse.json(registrar);
+
     } catch (error) {
         return handleError(error);
     }
 }
 
+// Exclui uma registradora.
 export async function DELETE(
     request: Request,
     { params }: RouteContext
 ) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return unauthorized();
+        }
+
         const { id } = await params;
         const registrarId = Number(id);
 
@@ -143,7 +181,10 @@ export async function DELETE(
 
         await registrarService.delete(registrarId);
 
-        return new NextResponse(null, { status: 204 });
+        return new NextResponse(null, {
+            status: 204,
+        });
+
     } catch (error) {
         return handleError(error);
     }

@@ -1,8 +1,13 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { RegistrarForm } from '@/components/registrars/registrar-form';
+import { requirePageSession } from '@/lib/session';
 
-export default function NewRegistrarPage() {
+export default async function NewRegistrarPage() {
+
+    // Exige uma sessão válida.
+    await requirePageSession();
+
     return (
         <div className="space-y-6">
 

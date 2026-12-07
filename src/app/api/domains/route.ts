@@ -3,9 +3,20 @@ import { Prisma } from '@/generated/prisma/client';
 import { domainSchema } from '@/schemas/domain.schema';
 import { domainService } from '@/services/domain.service';
 import { domainFilterSchema } from '@/schemas/domain-filter.schema';
+import { getSession } from '@/lib/session';
 
 export async function GET(request: Request) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return NextResponse.json(
+                { message: 'Acesso não autorizado.' },
+                { status: 401 }
+            );
+        }
+
         // Extrai os parâmetros de busca e filtros da URL.
         const { searchParams } = new URL(request.url);
 
@@ -45,6 +56,17 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
     try {
+        // Valida a sessão do administrador.
+        const session = await getSession();
+
+        if (!session) {
+            return NextResponse.json(
+                { message: 'Acesso não autorizado.' },
+                { status: 401 }
+            );
+        }
+
+        // Recebe os dados do domínio.
         const body = await request.json();
 
         const result = domainSchema.safeParse(body);
@@ -66,6 +88,7 @@ export async function POST(request: Request) {
         return NextResponse.json(domain, {
             status: 201,
         });
+
     } catch (error) {
         if (error instanceof SyntaxError) {
             return NextResponse.json(
