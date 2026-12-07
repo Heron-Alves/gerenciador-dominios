@@ -233,7 +233,7 @@ export function DomainSsl({ domainId }: DomainSslProps) {
                             aria-hidden="true"
                         />
 
-                        <p className="break-words">{error}</p>
+                        <p className="bwrap-break-word">{error}</p>
                     </div>
                 )}
 
@@ -287,10 +287,10 @@ export function DomainSsl({ domainId }: DomainSslProps) {
                                 </p>
 
                                 <p className={`mt-1 text-lg font-bold ${!result.isValid
-                                        ? 'text-red-600'
-                                        : result.status === 'EXPIRING_SOON'
-                                            ? 'text-amber-600'
-                                            : 'text-green-700'
+                                    ? 'text-red-600'
+                                    : result.status === 'EXPIRING_SOON'
+                                        ? 'text-amber-600'
+                                        : 'text-green-700'
                                     }`}>
                                     {formatRemainingDays(
                                         result.daysUntilExpiration
@@ -314,8 +314,8 @@ export function DomainSsl({ domainId }: DomainSslProps) {
                                 </p>
 
                                 <p className={`mt-1 text-lg font-bold ${result.isValid
-                                        ? 'text-green-700'
-                                        : 'text-red-600'
+                                    ? 'text-green-700'
+                                    : 'text-red-600'
                                     }`}>
                                     {result.isValid ? 'Sim' : 'Não'}
                                 </p>
@@ -409,7 +409,7 @@ export function DomainSsl({ domainId }: DomainSslProps) {
                                     Problema de validação
                                 </h3>
 
-                                <p className="mt-2 break-words text-sm text-red-700">
+                                <p className="mt-2 bwrap-break-word text-sm text-red-700">
                                     {result.connection.authorizationError}
                                 </p>
 

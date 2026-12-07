@@ -119,7 +119,7 @@ export function UpcomingExpirations({
                                             {domain.name}
                                         </p>
 
-                                        <p className="mt-1 break-words text-xs text-slate-500">
+                                        <p className="mt-1 bwrap-break-word text-xs text-slate-500">
                                             {domain.registrar.name}
                                         </p>
                                     </div>

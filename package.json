@@ -10,7 +10,9 @@
     "check": "tsc --noEmit && eslint src",
     "dev:local": "docker compose up -d --wait && next dev",
     "docker:stop": "docker compose stop",
-    "admin:create": "tsx --env-file=.env scripts/create-admin.ts"
+    "admin:create": "tsx --env-file=.env scripts/create-admin.ts",
+    "screenshots": "tsx --env-file=.env scripts/screenshots.ts",
+    "setup": "tsx scripts/setup.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -25,6 +27,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

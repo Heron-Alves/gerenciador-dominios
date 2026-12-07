@@ -284,7 +284,7 @@ export default async function DomainDetailsPage({
                             Observações
                         </dt>
 
-                        <dd className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-700">
+                        <dd className="mt-2 whitespace-pre-wrap bwrap-break-word text-sm text-slate-700">
                             {domain.notes || 'Nenhuma observação cadastrada.'}
                         </dd>
 
@@ -373,7 +373,7 @@ export default async function DomainDetailsPage({
                                                 {config.label}
                                             </h3>
 
-                                            <p className="mt-1 break-words text-sm text-slate-600">
+                                            <p className="mt-1 bwrap-break-word text-sm text-slate-600">
                                                 {history.description}
                                             </p>
 

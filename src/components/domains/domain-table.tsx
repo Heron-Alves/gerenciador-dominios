@@ -178,7 +178,7 @@ export function DomainTable({ domains }: DomainTableProps) {
                                     Registradora
                                 </dt>
 
-                                <dd className="mt-1 break-words font-medium text-slate-700">
+                                <dd className="mt-1 bwrap-break-word font-medium text-slate-700">
                                     {domain.registrar.name}
                                 </dd>
                             </div>
